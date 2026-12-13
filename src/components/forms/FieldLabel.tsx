@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import AppText from '../AppText';
 import { theme } from '../../theme/theme';
 
@@ -6,7 +7,11 @@ export default function FieldLabel({ label, required = false }: { label: string;
   return (
     <AppText variant="label" accessibilityElementsHidden importantForAccessibility="no">
       {label}
-      {required ? <AppText variant="label" style={{ color: theme.colors.danger }}> *</AppText> : null}
+      {required ? <AppText variant="label" style={styles.required}> *</AppText> : null}
     </AppText>
   );
 }
+
+const styles = StyleSheet.create({
+  required: { color: theme.colors.danger },
+});

@@ -2,6 +2,7 @@ import { StyleSheet, Switch, View } from 'react-native';
 import { useFormikContext } from 'formik';
 import AppText from '../AppText';
 import { theme } from '../../theme/theme';
+import { commonStyles } from '../../theme/commonStyles';
 
 export type AppFormSwitchProps = { name: string; label: string; onText: string; offText: string };
 
@@ -12,7 +13,7 @@ export default function AppFormSwitch({ name, label, onText, offText }: AppFormS
   const enabled = values[name] === true;
 
   return (
-    <View style={styles.row}>
+    <View style={commonStyles.tile}>
       <View style={styles.copy}>
         <AppText variant="label">{label}</AppText>
         <AppText variant="caption">{enabled ? onText : offText}</AppText>
@@ -25,25 +26,14 @@ export default function AppFormSwitch({ name, label, onText, offText }: AppFormS
           void setFieldValue(name, next);
           void setFieldTouched(name, true, false);
         }}
-        trackColor={{ false: '#b8b2a5', true: theme.colors.primary }}
+        trackColor={{ false: theme.colors.switchOff, true: theme.colors.primary }}
         thumbColor={theme.colors.surface}
-        ios_backgroundColor="#b8b2a5"
+        ios_backgroundColor={theme.colors.switchOff}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    minHeight: 64,
-    padding: theme.spacing.md,
-    borderRadius: theme.radii.small,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-  },
-  copy: { flex: 1, minWidth: 0, gap: 2 },
+  copy: { ...commonStyles.fill, gap: theme.spacing.xxs },
 });

@@ -10,6 +10,7 @@ import { findGenre } from '../data/genres';
 import type { Book } from '../models/book';
 import { theme } from '../theme/theme';
 import { confirmAction } from '../utils/confirmAction';
+import { commonStyles } from '../theme/commonStyles';
 
 export type BookDetailScreenProps = {
   book: Book;
@@ -61,11 +62,11 @@ export default function BookDetailScreen({ book, onBack, onEdit, onDelete }: Boo
           </AppText>
         </View>
 
-        <View style={styles.actions}>
-          <View style={styles.action}>
+        <View style={commonStyles.actions}>
+          <View style={commonStyles.action}>
             <AppButton label="Modifier" icon="create-outline" onPress={onEdit} />
           </View>
-          <View style={styles.action}>
+          <View style={commonStyles.action}>
             <AppButton label="Supprimer" icon="trash-outline" variant="danger" onPress={askDelete} />
           </View>
         </View>
@@ -79,15 +80,6 @@ const styles = StyleSheet.create({
   hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: theme.spacing.md },
   heroCopy: { flex: 1, minWidth: 180, gap: theme.spacing.sm },
   author: { color: theme.colors.muted, fontWeight: '400' },
-  card: {
-    gap: 12,
-    padding: theme.spacing.md,
-    borderRadius: theme.radii.card,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-  },
+  card: { ...commonStyles.card, gap: theme.spacing.ms },
   muted: { color: theme.colors.muted, fontStyle: 'italic' },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  action: { flexGrow: 1, flexBasis: 140 },
 });

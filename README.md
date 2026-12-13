@@ -116,8 +116,19 @@ src/
 - Les icônes décoratives sont masquées aux lecteurs d'écran.
 - Champs obligatoires signalés par « * » visuellement et par « obligatoire » dans le label accessible.
 
-### Style
-Palette BookTrack (vert bouteille, crème, or) centralisée dans `src/theme`, variantes typographiques (`title`, `subtitle`, `body`, `label`, `caption`) appliquées via `AppText`, ombres adaptées avec `Platform.select`, `SafeAreaView` sur tous les écrans, `KeyboardAvoidingView` sur le formulaire.
+### Charte graphique (`src/theme/`)
+Aucun composant n'écrit une couleur, une taille ou un espacement « en dur » : tout vient de la charte.
+
+| Fichier | Contenu |
+|---|---|
+| `theme.ts` | **Jetons** : `colors` (vert bouteille, crème, or…), `spacing` (2 → 32), `radii`, `borders`, `sizes` (cible tactile 48, champ 52, bouton + 64…), `opacity` |
+| `typography.ts` | Variantes de texte `title`, `subtitle`, `body`, `label`, `caption`, appliquées par `AppText` |
+| `shadows.ts` | Ombres `card` et `floating`, écrites une fois avec `Platform.select` (iOS : `shadow*`, Android : `elevation`) |
+| `commonStyles.ts` | **Styles partagés** : `card`, `field`, `fieldError`, `tile`, `row`, `fill`, `pressed`, `actions`, `separator` |
+
+Exemple : la carte de la liste et les cartes du détail réutilisent `commonStyles.card` ; le champ texte et le déclencheur du picker partagent `commonStyles.field` et `commonStyles.fieldError`. Changer `theme.colors.primary` recolore toute l'application.
+
+Autres règles : `SafeAreaView` sur tous les écrans, `KeyboardAvoidingView` sur le formulaire, composants en `PascalCase` (`AppButton.tsx`), utilitaires et logique en `camelCase` (`parsePages.ts`), composants génériques préfixés `App…` comme dans DoneWithIt.
 
 ---
 

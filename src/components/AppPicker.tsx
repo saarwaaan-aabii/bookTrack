@@ -4,6 +4,7 @@ import AppText from './AppText';
 import Icon from './Icon';
 import type { Genre } from '../models/genre';
 import { theme } from '../theme/theme';
+import { commonStyles } from '../theme/commonStyles';
 
 export type AppPickerProps = {
   selectedItem: Genre | null;
@@ -25,7 +26,7 @@ export default function AppPicker({
       accessibilityLabel={accessibilityLabel}
       accessibilityValue={{ text: selectedItem?.label ?? placeholder }}
       accessibilityHint="Ouvre la liste des genres"
-      style={({ pressed }) => [styles.trigger, hasError && styles.error, pressed && styles.pressed]}>
+      style={({ pressed }) => [commonStyles.field, hasError && commonStyles.fieldError, pressed && commonStyles.pressed]}>
       {selectedItem ? <Icon name={selectedItem.icon} size={32} backgroundColor={selectedItem.color} /> : null}
       <View style={styles.copy}>
         <AppText style={!selectedItem && styles.placeholder}>{selectedItem?.label ?? placeholder}</AppText>
@@ -36,20 +37,6 @@ export default function AppPicker({
 }
 
 const styles = StyleSheet.create({
-  trigger: {
-    minHeight: 52,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.spacing.sm,
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    backgroundColor: theme.colors.surface,
-    borderRadius: theme.radii.small,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-  },
-  copy: { flex: 1, minWidth: 0 },
+  copy: commonStyles.fill,
   placeholder: { color: theme.colors.muted },
-  error: { borderColor: theme.colors.danger, borderWidth: 2, backgroundColor: theme.colors.dangerSurface },
-  pressed: { opacity: 0.65 },
 });
