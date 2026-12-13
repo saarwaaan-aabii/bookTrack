@@ -24,7 +24,11 @@ export default function FontGate({ children }: PropsWithChildren) {
 
 const styles = StyleSheet.create({
   status: {
-    flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: theme.spacing.lg,
+    gap: theme.spacing.md,
     backgroundColor: theme.colors.background,
   },
 });

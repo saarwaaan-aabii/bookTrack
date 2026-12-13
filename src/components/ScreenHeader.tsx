@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import AppText from './AppText';
 import { theme } from '../theme/theme';
+import { commonStyles } from '../theme/commonStyles';
 
 export type ScreenHeaderProps = { title: string; onBack?: () => void; backLabel?: string };
 
@@ -29,12 +30,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.sm,
-    minHeight: 56,
+    minHeight: theme.sizes.header,
     paddingHorizontal: theme.spacing.md,
     paddingVertical: theme.spacing.sm,
     backgroundColor: theme.colors.primary,
   },
-  back: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 24 },
+  back: {
+    width: theme.sizes.touchTarget,
+    height: theme.sizes.touchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.radii.pill,
+  },
   title: { flex: 1, color: theme.colors.onPrimary },
-  pressed: { opacity: 0.65, backgroundColor: 'rgba(255,255,255,0.15)' },
+  pressed: { ...commonStyles.pressed, backgroundColor: theme.colors.pressedOverlay },
 });

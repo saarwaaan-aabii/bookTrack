@@ -11,6 +11,8 @@ import Screen from '../components/Screen';
 import { filterBooks } from '../logic/bookFilters';
 import type { Book, ReadFilter } from '../models/book';
 import { theme } from '../theme/theme';
+import { commonStyles } from '../theme/commonStyles';
+import { shadows } from '../theme/shadows';
 
 const filterOptions: readonly ChipOption<ReadFilter>[] = [
   { value: 'all', label: 'Tous' },
@@ -95,7 +97,7 @@ export default function BookListScreen({ books, onOpenBook, onAddBook, onRestore
         data={visibleBooks}
         keyExtractor={item => item.id}
         renderItem={({ item }) => <BookListItem book={item} onPress={() => onOpenBook(item.id)} />}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={() => <View style={commonStyles.separator} />}
         ListEmptyComponent={emptyComponent}
         contentContainerStyle={styles.listContent}
         keyboardShouldPersistTaps="handled"
@@ -105,7 +107,7 @@ export default function BookListScreen({ books, onOpenBook, onAddBook, onRestore
         onPress={onAddBook}
         accessibilityRole="button"
         accessibilityLabel="Ajouter un livre"
-        style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}>
+        style={({ pressed }) => [styles.fab, pressed && commonStyles.pressed]}>
         <Ionicons name="add" size={32} color={theme.colors.onPrimary} accessible={false} />
       </Pressable>
     </Screen>
@@ -114,35 +116,32 @@ export default function BookListScreen({ books, onOpenBook, onAddBook, onRestore
 
 const styles = StyleSheet.create({
   header: {
-    paddingHorizontal: theme.spacing.md,
-    paddingTop: theme.spacing.md,
-    paddingBottom: theme.spacing.md,
+    padding: theme.spacing.md,
     backgroundColor: theme.colors.primary,
     gap: theme.spacing.xs,
   },
   brand: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
   brandText: { color: theme.colors.onPrimary },
-  stats: { color: '#dfe9e3' },
-  controls: { padding: theme.spacing.md, gap: 12 },
-  listContent: { flexGrow: 1, paddingHorizontal: theme.spacing.md, paddingBottom: 104 },
-  separator: { height: 12 },
+  stats: { color: theme.colors.onPrimaryMuted },
+  controls: { padding: theme.spacing.md, gap: theme.spacing.ms },
+  // Marge basse = hauteur du bouton + ses marges, pour que le dernier livre ne soit pas caché.
+  listContent: {
+    flexGrow: 1,
+    paddingHorizontal: theme.spacing.md,
+    paddingBottom: theme.sizes.fab + theme.spacing.lg + theme.spacing.md,
+  },
   fab: {
     position: 'absolute',
     right: theme.spacing.lg,
     bottom: theme.spacing.lg,
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: theme.sizes.fab,
+    height: theme.sizes.fab,
+    borderRadius: theme.radii.pill,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.colors.accent,
-    borderWidth: 2,
+    borderWidth: theme.borders.thick,
     borderColor: theme.colors.surface,
-    elevation: 6,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
+    ...shadows.floating,
   },
-  fabPressed: { opacity: 0.75 },
 });

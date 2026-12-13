@@ -1,4 +1,4 @@
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 import AppText from './AppText';
 import BookCover from './BookCover';
@@ -6,6 +6,8 @@ import StatusBadge from './StatusBadge';
 import { findGenre } from '../data/genres';
 import type { Book } from '../models/book';
 import { theme } from '../theme/theme';
+import { commonStyles } from '../theme/commonStyles';
+import { shadows } from '../theme/shadows';
 
 export type BookListItemProps = { book: Book; onPress: () => void };
 
@@ -19,7 +21,7 @@ export default function BookListItem({ book, onPress }: BookListItemProps) {
       accessibilityRole="button"
       accessibilityLabel={`${book.title}, de ${book.author}. ${genreLabel}, ${book.pages} pages, ${status}.`}
       accessibilityHint="Affiche le détail du livre"
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
+      style={({ pressed }) => [styles.card, pressed && commonStyles.pressed]}>
       <BookCover genreId={book.genreId} />
       <View style={styles.copy}>
         <AppText style={styles.title}>{book.title}</AppText>
@@ -33,24 +35,8 @@ export default function BookListItem({ book, onPress }: BookListItemProps) {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    minHeight: 72,
-    padding: theme.spacing.md,
-    borderRadius: theme.radii.card,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
-    ...Platform.select({
-      ios: { shadowColor: '#000000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 4 },
-      android: { elevation: 2 },
-      default: {},
-    }),
-  },
-  copy: { flex: 1, minWidth: 0, gap: theme.spacing.xs },
+  card: { ...commonStyles.card, ...commonStyles.row, minHeight: theme.sizes.listItem, ...shadows.card },
+  copy: { ...commonStyles.fill, gap: theme.spacing.xs },
   title: { fontWeight: '700' },
   author: { color: theme.colors.muted },
-  pressed: { opacity: 0.65 },
 });

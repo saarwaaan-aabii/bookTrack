@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from './AppText';
 import { theme } from '../theme/theme';
+import { commonStyles } from '../theme/commonStyles';
 
 export type ChipOption<T extends string> = { value: T; label: string };
 export type FilterChipsProps<T extends string> = {
@@ -25,7 +26,7 @@ export default function FilterChips<T extends string>({
             accessibilityRole="radio"
             accessibilityLabel={option.label}
             accessibilityState={{ selected: isSelected, checked: isSelected }}
-            style={({ pressed }) => [styles.chip, isSelected && styles.selected, pressed && styles.pressed]}>
+            style={({ pressed }) => [styles.chip, isSelected && styles.selected, pressed && commonStyles.pressed]}>
             <AppText style={[styles.label, isSelected && styles.selectedLabel]}>
               {isSelected ? '✓ ' : ''}{option.label}
             </AppText>
@@ -39,16 +40,15 @@ export default function FilterChips<T extends string>({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm },
   chip: {
-    minHeight: 44,
+    minHeight: theme.sizes.touchTarget,
     justifyContent: 'center',
     paddingHorizontal: theme.spacing.md,
     borderRadius: theme.radii.pill,
-    borderWidth: 1,
+    borderWidth: theme.borders.thin,
     borderColor: theme.colors.primary,
     backgroundColor: theme.colors.surface,
   },
   selected: { backgroundColor: theme.colors.primary },
   label: { color: theme.colors.primary, fontWeight: '600' },
   selectedLabel: { color: theme.colors.onPrimary },
-  pressed: { opacity: 0.65 },
 });

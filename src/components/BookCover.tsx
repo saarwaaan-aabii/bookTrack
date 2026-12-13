@@ -20,9 +20,10 @@ export default function BookCover({ genreId, size = 'small' }: BookCoverProps) {
   );
 }
 
+// Dimensions propres à la couverture (forme d'un livre), pas réutilisées ailleurs.
 const styles = StyleSheet.create({
-  cover: { alignItems: 'center', justifyContent: 'center', borderRadius: 6, overflow: 'hidden' },
+  cover: { alignItems: 'center', justifyContent: 'center', borderRadius: theme.radii.cover, overflow: 'hidden' },
   small: { width: 48, height: 68 },
   large: { width: 110, height: 156 },
-  spine: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, backgroundColor: 'rgba(0,0,0,0.25)' },
+  spine: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, backgroundColor: theme.colors.coverSpine },
 });

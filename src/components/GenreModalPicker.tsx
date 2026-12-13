@@ -9,6 +9,7 @@ import Icon from './Icon';
 import { genres } from '../data/genres';
 import type { Genre } from '../models/genre';
 import { theme } from '../theme/theme';
+import { commonStyles } from '../theme/commonStyles';
 
 export type GenreModalPickerProps = {
   value: Genre | null;
@@ -66,7 +67,7 @@ export default function GenreModalPicker({ value, onChange, accessibilityLabel, 
                   accessibilityRole="button"
                   accessibilityLabel={item.label}
                   accessibilityState={{ selected: isSelected }}
-                  style={({ pressed }) => [styles.row, isSelected && styles.selectedRow, pressed && styles.pressed]}>
+                  style={({ pressed }) => [commonStyles.tile, isSelected && styles.selectedRow, pressed && commonStyles.pressed]}>
                   <Icon name={item.icon} size={40} backgroundColor={item.color} />
                   <AppText style={[styles.rowLabel, isSelected && styles.selectedLabel]}>{item.label}</AppText>
                   {isSelected ? (
@@ -76,11 +77,11 @@ export default function GenreModalPicker({ value, onChange, accessibilityLabel, 
               );
             }}
           />
-          <View style={styles.actions}>
-            <View style={styles.action}>
+          <View style={commonStyles.actions}>
+            <View style={commonStyles.action}>
               <AppButton label="Annuler" variant="outline" onPress={close} />
             </View>
-            <View style={styles.action}>
+            <View style={commonStyles.action}>
               <AppButton label="Confirmer" icon="checkmark" onPress={confirm} disabled={draftId === null} />
             </View>
           </View>
@@ -95,21 +96,11 @@ const styles = StyleSheet.create({
   header: { gap: theme.spacing.xs },
   list: { paddingVertical: theme.spacing.xs },
   separator: { height: theme.spacing.sm },
-  row: {
-    minHeight: 64,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 12,
-    borderRadius: theme.radii.small,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
+  selectedRow: {
+    backgroundColor: theme.colors.selected,
+    borderColor: theme.colors.primary,
+    borderWidth: theme.borders.thick,
   },
-  selectedRow: { backgroundColor: theme.colors.selected, borderColor: theme.colors.primary, borderWidth: 2 },
   rowLabel: { flex: 1 },
   selectedLabel: { fontWeight: '700' },
-  pressed: { opacity: 0.65 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  action: { flexGrow: 1, flexBasis: 140 },
 });

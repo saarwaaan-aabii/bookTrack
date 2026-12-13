@@ -3,6 +3,7 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 import AppText from './AppText';
 import type { IconName } from './Icon';
 import { theme } from '../theme/theme';
+import { commonStyles } from '../theme/commonStyles';
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'outline';
 
@@ -39,7 +40,7 @@ export default function AppButton({
         styles.button,
         { backgroundColor: backgrounds[variant] },
         variant === 'outline' && styles.outline,
-        pressed && !disabled && styles.pressed,
+        pressed && !disabled && commonStyles.pressed,
         disabled && styles.disabled,
       ]}>
       <View style={styles.content}>
@@ -52,16 +53,15 @@ export default function AppButton({
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 48,
-    paddingVertical: 12,
+    minHeight: theme.sizes.touchTarget,
+    paddingVertical: theme.spacing.ms,
     paddingHorizontal: theme.spacing.md,
     borderRadius: theme.radii.small,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  outline: { borderWidth: 2, borderColor: theme.colors.primary },
+  outline: { borderWidth: theme.borders.thick, borderColor: theme.colors.primary },
   content: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm, flexShrink: 1 },
   label: { fontWeight: '600', textAlign: 'center', flexShrink: 1 },
-  pressed: { opacity: 0.65 },
-  disabled: { opacity: 0.45 },
+  disabled: { opacity: theme.opacity.disabled },
 });
