@@ -1,22 +1,25 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from './AppText';
+import type { ReadFilter } from '../models/book';
 import { theme } from '../theme/theme';
 import { commonStyles } from '../theme/commonStyles';
 
-export type ChipOption<T extends string> = { value: T; label: string };
-export type FilterChipsProps<T extends string> = {
-  options: readonly ChipOption<T>[];
-  selected: T;
-  onSelect: (value: T) => void;
-  accessibilityLabel: string;
+const options: { value: ReadFilter; label: string }[] = [
+  { value: 'all', label: 'Tous' },
+  { value: 'read', label: 'Lus' },
+  { value: 'unread', label: 'À lire' },
+];
+
+export type FilterChipsProps = {
+  selected: ReadFilter;
+  onSelect: (value: ReadFilter) => void;
 };
 
-// Groupe de filtres : un seul choix actif, état « sélectionné » exposé à l'accessibilité.
-export default function FilterChips<T extends string>({
-  options, selected, onSelect, accessibilityLabel,
-}: FilterChipsProps<T>) {
+// Filtres Tous / Lus / À lire : un seul choix actif.
+// Composant contrôlé : le parent garde le filtre choisi et le reçoit par onSelect.
+export default function FilterChips({ selected, onSelect }: FilterChipsProps) {
   return (
-    <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel}>
+    <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Filtrer par statut de lecture">
       {options.map(option => {
         const isSelected = option.value === selected;
         return (
@@ -25,7 +28,7 @@ export default function FilterChips<T extends string>({
             onPress={() => onSelect(option.value)}
             accessibilityRole="radio"
             accessibilityLabel={option.label}
-            accessibilityState={{ selected: isSelected, checked: isSelected }}
+            accessibilityState={{ checked: isSelected }}
             style={({ pressed }) => [styles.chip, isSelected && styles.selected, pressed && commonStyles.pressed]}>
             <AppText style={[styles.label, isSelected && styles.selectedLabel]}>
               {isSelected ? '✓ ' : ''}{option.label}

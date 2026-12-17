@@ -7,7 +7,6 @@ import { findGenre } from '../data/genres';
 import type { Book } from '../models/book';
 import { theme } from '../theme/theme';
 import { commonStyles } from '../theme/commonStyles';
-import { shadows } from '../theme/shadows';
 
 export type BookListItemProps = { book: Book; onPress: () => void };
 
@@ -35,7 +34,7 @@ export default function BookListItem({ book, onPress }: BookListItemProps) {
 }
 
 const styles = StyleSheet.create({
-  card: { ...commonStyles.card, ...commonStyles.row, minHeight: theme.sizes.listItem, ...shadows.card },
+  card: { ...commonStyles.card, ...commonStyles.row, minHeight: theme.sizes.listItem, ...commonStyles.shadowCard },
   copy: { ...commonStyles.fill, gap: theme.spacing.xs },
   title: { fontWeight: '700' },
   author: { color: theme.colors.muted },

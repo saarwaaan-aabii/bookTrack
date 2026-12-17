@@ -58,7 +58,7 @@ npx expo lint      # ESLint (config Expo)
 - **Formulaire Formik + Yup** avec :
   - champs texte : titre, auteur ;
   - champ numérique : nombre de pages (clavier numérique, caractères non numériques retirés à la saisie, validation stricte entier entre 1 et 10 000) ;
-  - champ multiligne : résumé / notes personnelles (compteur de caractères) ;
+  - champ multiligne : résumé / notes personnelles (1000 caractères maximum) ;
   - **picker personnalisé dans une Modal** : choix du genre ;
   - **Switch contrôlé** : « Déjà lu ».
 - **Mode édition pré-rempli** : tous les champs reprennent les valeurs du livre.
@@ -123,8 +123,7 @@ Aucun composant n'écrit une couleur, une taille ou un espacement « en dur » :
 |---|---|
 | `theme.ts` | **Jetons** : `colors` (vert bouteille, crème, or…), `spacing` (2 → 32), `radii`, `borders`, `sizes` (cible tactile 48, champ 52, bouton + 64…), `opacity` |
 | `typography.ts` | Variantes de texte `title`, `subtitle`, `body`, `label`, `caption`, appliquées par `AppText` |
-| `shadows.ts` | Ombres `card` et `floating`, écrites une fois avec `Platform.select` (iOS : `shadow*`, Android : `elevation`) |
-| `commonStyles.ts` | **Styles partagés** : `card`, `field`, `fieldError`, `tile`, `row`, `fill`, `pressed`, `actions`, `separator` |
+| `commonStyles.ts` | **Styles partagés** : `card`, `field`, `fieldError`, `tile`, `row`, `fill`, `pressed`, `actions`, `separator`, et les ombres `shadowCard` / `shadowFloating` écrites avec `Platform.select` (iOS : `shadow*`, Android : `elevation`) |
 
 Exemple : la carte de la liste et les cartes du détail réutilisent `commonStyles.card` ; le champ texte et le déclencheur du picker partagent `commonStyles.field` et `commonStyles.fieldError`. Changer `theme.colors.primary` recolore toute l'application.
 

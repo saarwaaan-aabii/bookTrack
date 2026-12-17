@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { theme } from './theme';
 
 // Styles partagés : les « briques » visuelles répétées dans plusieurs composants.
@@ -52,6 +52,17 @@ export const commonStyles = StyleSheet.create({
   // Rangée de boutons qui passe à la ligne si l'écran est étroit.
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.ms },
   action: { flexGrow: 1, flexBasis: theme.sizes.actionMinWidth },
+  // Ombres : iOS utilise shadow*, Android utilise elevation (d'où Platform.select).
+  shadowCard: Platform.select({
+    ios: { shadowColor: theme.colors.shadow, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 4 },
+    android: { elevation: 2 },
+    default: {},
+  }),
+  shadowFloating: Platform.select({
+    ios: { shadowColor: theme.colors.shadow, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.25, shadowRadius: 6 },
+    android: { elevation: 6 },
+    default: {},
+  }),
   // Espace entre deux éléments d'une liste.
   separator: { height: theme.spacing.ms },
 });

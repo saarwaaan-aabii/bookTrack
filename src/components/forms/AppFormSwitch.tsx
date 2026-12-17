@@ -6,11 +6,11 @@ import { commonStyles } from '../../theme/commonStyles';
 
 export type AppFormSwitchProps = { name: string; label: string; onText: string; offText: string };
 
-// Adaptateur Formik <-> Switch natif contrôlé (valeur booléenne).
-// Le texte d'état (« Lu » / « Pas encore lu ») évite de dépendre de la couleur seule.
+// Switch contrôlé relié à Formik : sa valeur vient de Formik, et onValueChange la met à jour.
+// Le texte (onText / offText) indique l'état sans dépendre de la couleur seule.
 export default function AppFormSwitch({ name, label, onText, offText }: AppFormSwitchProps) {
-  const { values, setFieldValue, setFieldTouched } = useFormikContext<Record<string, unknown>>();
-  const enabled = values[name] === true;
+  const { values, setFieldValue } = useFormikContext<Record<string, boolean>>();
+  const enabled = values[name];
 
   return (
     <View style={commonStyles.tile}>
@@ -23,8 +23,7 @@ export default function AppFormSwitch({ name, label, onText, offText }: AppFormS
         accessibilityState={{ checked: enabled }}
         value={enabled}
         onValueChange={next => {
-          void setFieldValue(name, next);
-          void setFieldTouched(name, true, false);
+          setFieldValue(name, next);
         }}
         trackColor={{ false: theme.colors.switchOff, true: theme.colors.primary }}
         thumbColor={theme.colors.surface}
