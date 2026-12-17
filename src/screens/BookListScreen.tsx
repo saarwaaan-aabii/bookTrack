@@ -6,19 +6,12 @@ import AppText from '../components/AppText';
 import AppTextInput from '../components/AppTextInput';
 import BookListItem from '../components/BookListItem';
 import EmptyState from '../components/EmptyState';
-import FilterChips, { type ChipOption } from '../components/FilterChips';
+import FilterChips from '../components/FilterChips';
 import Screen from '../components/Screen';
 import { filterBooks } from '../logic/bookFilters';
 import type { Book, ReadFilter } from '../models/book';
 import { theme } from '../theme/theme';
 import { commonStyles } from '../theme/commonStyles';
-import { shadows } from '../theme/shadows';
-
-const filterOptions: readonly ChipOption<ReadFilter>[] = [
-  { value: 'all', label: 'Tous' },
-  { value: 'read', label: 'Lus' },
-  { value: 'unread', label: 'À lire' },
-];
 
 export type BookListScreenProps = {
   books: Book[];
@@ -80,12 +73,7 @@ export default function BookListScreen({ books, onOpenBook, onAddBook, onRestore
           returnKeyType="search"
           clearButtonMode="while-editing"
         />
-        <FilterChips
-          options={filterOptions}
-          selected={filter}
-          onSelect={setFilter}
-          accessibilityLabel="Filtrer par statut de lecture"
-        />
+        <FilterChips selected={filter} onSelect={setFilter} />
         {isFiltering ? (
           <AppText variant="caption" accessibilityLiveRegion="polite">
             {visibleBooks.length} résultat{visibleBooks.length > 1 ? 's' : ''} sur {books.length}
@@ -142,6 +130,6 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.accent,
     borderWidth: theme.borders.thick,
     borderColor: theme.colors.surface,
-    ...shadows.floating,
+    ...commonStyles.shadowFloating,
   },
 });

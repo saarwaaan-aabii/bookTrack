@@ -94,7 +94,6 @@ export default function BookFormScreen({ book, onCancel, onSave }: BookFormScree
               placeholder="De quoi parle ce livre ? Qu'en avez-vous pensé ?"
               multiline
               maxLength={SUMMARY_MAX}
-              showCharacterCount
             />
             <ErrorMessage error={submitError} visible={Boolean(submitError)} />
             <SubmitButton label={isEditing ? 'Enregistrer les modifications' : 'Ajouter le livre'} icon="save-outline" />
